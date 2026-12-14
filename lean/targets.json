@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-092918-F37F-ErdosLowerLimitForSetsWithTwoSumRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3666f46ab0c36d33fefb301f8192d7f018251b55145992f314e7fb9b14d1afbc",
+      "source": {
+        "revision": "d980deef5d25a99299605a9824c517a3b66d1e58",
+        "path": "README.md",
+        "sha256": "eae970146d19ef21e1b5412db7cc109a06ecd367cb05dc1dba5373abc50be400",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 9, printed pages 346–347, definition and final question.",
+        "prior_credit": "Erdős, Sárközy and Sós posed the question in Problem 9. In equation (11.1), they attribute to Paul Erdős a stronger bound under the stricter Sidon hypothesis, which permits at most one representation per sum."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a set $A$ satisfying the assumptions, let $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$ for each positive integer $N$. Must the lower limit of the counting function divided by the square root of $N$ be zero?\n\n$$\n\\liminf_{N\\to\\infty}\\frac{A(N)}{\\sqrt{N}}=0.\n$$",
+          "title": "Erdős Problem 158 on the Normalized Counting Function for Sets with at Most Two Representations per Sum",
+          "value": "The statement isolates a threshold in additive number theory. It asks whether allowing two representations per sum forces the normalized count of an infinite set to come arbitrarily close to zero."
+        },
+        "zh": {
+          "statement": "对满足假设的集合 $A$，记 $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$，其中 $N$ 取正整数。计数函数除以 $N$ 的平方根后，下极限一定为零吗？\n\n$$\n\\liminf_{N\\to\\infty}\\frac{A(N)}{\\sqrt{N}}=0.\n$$",
+          "title": "Erdős 第 158 题中二元和至多有两种表示的集合的归一化计数函数",
+          "value": "命题刻画加法数论中的一个密度问题。每个和至多允许两种表示时，归一化计数能否在任意大的截断点取到任意接近零的值？"
+        }
+      }
+    }
+  }
 }
