@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3666f46ab0c36d33fefb301f8192d7f018251b55145992f314e7fb9b14d1afbc",
-      "source": {
-        "revision": "fe759de3e039c8b323943902d9842670b181add2",
-        "path": "README.md",
-        "sha256": "f143ff5602154e2b5cdbfb045d991664a7b917eabcba9432baf2127d1d91dbd5",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy",
-          "Vera T. Sós"
-        ],
-        "locator": "Section 12, Problem 9, printed pages 346–347, definition and final question.",
-        "prior_credit": "Erdős, Sárközy and Sós posed the question in Problem 9. In equation (11.1), they attribute to Paul Erdős a stronger bound under the stricter Sidon hypothesis, which permits at most one representation per sum."
-      },
       "reading": {
         "en": {
           "statement": "For a set $A$ satisfying the assumptions, let $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$ for each positive integer $N$. Must the lower limit of the counting function divided by the square root of $N$ be zero?\n\n$$\n\\liminf_{N\\to\\infty}\\frac{A(N)}{\\sqrt{N}}=0.\n$$",
@@ -37,7 +23,45 @@
           "title": "Erdős 第 158 题中二元和至多有两种表示的集合的归一化计数函数",
           "value": "命题刻画加法数论中的一个密度问题。每个和至多允许两种表示时，归一化计数能否在任意大的截断点取到任意接近零的值？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排序采用 ≤，故保留对角数对。Lean 的额外和值 0 至多有 (0,0) 一种表示。对同一个集合，删 0 并把右端改为闭端时，N≥1 的计数差是 0 和 N 的成员指示量之差，绝对值至多 1。归一化误差趋零，N=0 的单项对 atTop 无影响。",
+        "correspondence": {
+          "conclusion": "对所有合格集合，正整数截断点趋于无穷时，计数除以其平方根的下极限等于零。否证提供一个合格无限集合，其归一化计数最终有严格正的下界。",
+          "correspondence": "固定 Formal Conjectures 的 Erdos158.B2 展开为同一个数对集合及 encard 上界，主声明 Erdos158.erdos_158 使用相同的无限性、实数负半次幂和 atTop 下极限。对任意 N≥1，把 Lean 的自然数集合整体加一，Lean 在 [0,N) 的计数恰等于平移后集合在 [1,N] 的计数。",
+          "definitions": "每个和按小加数在前的表示计数，两加数均属于同一集合，允许相等。原文第 329 页把自然数规定为正整数，并规定计数截断包含上端点。",
+          "hypotheses": "外层遍历所有无限集合。表示上限在每个整数和上独立适用，固定为至多两种。Lean 使用 ℕ 上的同一加法与排序条件，借助平移可把含零的集合转为正整数集合。",
+          "reviewer": "site-review-0H9C4tu43H1nBnkKvurEwbwkwJQrBn8JbIKdSns6bfw",
+          "scope": "本站对应第 347 页最后的零下极限问句。该页前面另列有限极值渐近式及式 (11.1) 对 B₂[2] 或一般 B₂[g] 的推广。带对数的推广若成立会推出同类集合的零下极限。可核实的已有成果是 Paul Erdős 在 Sidon 条件下的式 (11.1)。",
+          "source_statement": "1994 年《Journal of Number Theory》第 47 卷第 329 至 347 页的出版扫描本。第 12 节第 9 题在印本第 346 页定义 B₂[g]，在第 347 页末句和末式询问无限 B₂[2] 集合的归一化计数下极限是否为零。固定目录第 158 题转述同一个末问。"
+        },
+        "dependencies": "冻结文件从 Mathlib 取得自然数、Set.encard、Set.ncard、实数幂和 Filter.liminf。固定上游第 35 至 38 行与第 58 至 62 行用于比对陈述，第 64 至 94 行用于定位 Sidon 特例。固定 KaTeX 0.19.1 对管理回读与冻结原稿中一致的双语公式共解析 24 处。解答方向与实际接受状态由固定提交对应的题仓正式检查和同一次运行及尝试的回执给出。",
+        "domains": "原刊用正整数的无限子集、正整数和值及截断点。Lean 用含 0 的自然数表示这些离散对象，截断的基数和指数均进入实数表达式，因此结论是实数下极限。",
+        "evidence": {
+          "audit_sha256": "36929812d74739d617aa1357f0c66684d2548c280e5406c256f706dd179ade73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cb0922d791eb28238990e55dd4177102d0af76bbc30623a6a667a706ac68573"
+        },
+        "nonvacuity": "正整数集合 {3^k | k≥0} 无限，两个三的幂之和的三进制各位唯一确定指数的无序多重集，允许重复且无进位。它是每和至多一种表示的 Sidon 集合，因此也是本题的一个合格集合。",
+        "preparer": "site-publication-fe759de3e039c8b323943902d9842670b181add2",
+        "reviewer": "site-review-0H9C4tu43H1nBnkKvurEwbwkwJQrBn8JbIKdSns6bfw",
+        "source_sha256": "f143ff5602154e2b5cdbfb045d991664a7b917eabcba9432baf2127d1d91dbd5",
+        "target_digest": "3666f46ab0c36d33fefb301f8192d7f018251b55145992f314e7fb9b14d1afbc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 9, printed pages 346–347, definition and final question.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Sárközy and Sós posed the question in Problem 9. In equation (11.1), they attribute to Paul Erdős a stronger bound under the stricter Sidon hypothesis, which permits at most one representation per sum.",
+        "revision": "fe759de3e039c8b323943902d9842670b181add2",
+        "sha256": "f143ff5602154e2b5cdbfb045d991664a7b917eabcba9432baf2127d1d91dbd5"
+      },
+      "state": "ready",
+      "target_digest": "3666f46ab0c36d33fefb301f8192d7f018251b55145992f314e7fb9b14d1afbc"
     }
   }
 }
