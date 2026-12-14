@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "平移后对应的和值增 2。任何两个正整数之和至少为 2，和值 1 的表示数为零，和值 2 对应 Lean 的和值 0。反向对正元素减 1 始终有定义。",
+      "clause": "infinite-domain",
+      "conclusion": "原文套用于平移后的集合时，其截至 N 的正整数计数和 Lean 对原集合在 N 以下的计数相同，因此零下极限传回原集合。",
+      "definitions": "第 329 页明定自然数为正整数。Lean 的 Set ℕ 容许 0，通过把元素 a 映为 a+1，可把任意 Lean 集合转成原刊口径。",
+      "dependencies": "这一对应直接用加一与减一的双射，以及平移保持大小顺序的事实。原始正整数口径由扫描本第 329 页确认。",
+      "hypotheses": "A.Infinite 约束同一个参与两两求和和后续截断的集合。元素平移是双射，保持无限性，每个有序写出的无序表示也按同一双射平移。",
+      "nonvacuity": "三的非负整数次幂组成无限正整数集合，三进制位唯一决定两加数，故中英文假设和 Lean 表示上限都有实际实例。",
+      "quantifiers": "第 347 页的 must 对每个满足假设的无限集合发问。Lean 在所有假设及结论之前以 ∀ A 绑定集合，中文的「对满足假设的集合」沿用同一全称。",
+      "scope_and_credit": "无限正整数集合这个范围来自 Erdős、Sárközy 和 Sós 第 9 题的末问。第 347 页前段的有限集合极值问题另有对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定 n 时，第一坐标介于 0 和 n，第二坐标由 n 减去它确定。n=0 至多出现 (0,0)，第 346 页用的 ≤ 也保留相等加数。",
+      "clause": "representations",
+      "conclusion": "代表元排序与两坐标的成员条件保证两个方向的证明使用同一个二元和表示条件，可把零下极限结论用于全部合格集合。",
+      "definitions": "Lean 的 p.1 与 p.2 均要求属于 A 且相加为 n。以 p.1≤p.2 取每个无序表示的唯一排序，a=b 时正好保留一个数对。",
+      "dependencies": "此处直接检查乘积类型中的集合与 Set.encard。其数学含义同时可对照固定上游 Erdos158.B2 定义第 35 至 38 行。",
+      "hypotheses": "中文「至多有两个」与英文「at most two」都允许零种、一种或两种。encard ≤ 2 给出同样的上限，并且每个和的数对集本就有限。",
+      "nonvacuity": "同一三进制位上的两个相等幂产生一个系数为 2 的位，仍能唯一恢复表示。这给出允许相等加数的无限 Sidon 实例。",
+      "quantifiers": "对每个给定集合 A 再遍历所有和值 n。上限按每个 n 各自计算，Lean 的内层全称位于推出下极限等式的第二项假设中。",
+      "scope_and_credit": "第 346 页以任意 g 定义 B₂[g]，本题取末式指定的 g=2。第 343 页归于 Erdős 的已知界只取至多一次表示的情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若改用固定 A 并删 0 得 A⁺，则 Lean 计数减去 |A⁺∩[1,N]| 等于 1_{0∈A}−1_{N∈A}。其绝对值至多 1，除以 √N 后趋零。",
+      "clause": "counting-function",
+      "conclusion": "令 B={a+1 | a∈A}，对每个 N≥1，a<N 当且仅当 a+1≤N。故 A 的 Lean 计数与 B 的印本计数在同一截断 N 完全相同。",
+      "definitions": "原刊和双语题面都数 A 中 1 至 N 的元素。Lean 的 ncard 计算 A∩Iio N 即 A 中 0 至 N−1 的有限截断，并转成实数。",
+      "dependencies": "只需有限自然数区间、整数平移和基数保持。原刊第 329 页在第 1 节给出 A(n) 的定义，固定上游也取严格上端。",
+      "hypotheses": "集合整体无限与截断交集有限可以同时成立。Iio N 在自然数中只有 N 个元素，ncard 在这里总是普通有限基数。",
+      "nonvacuity": "即使 A 无限，给定截断可能为空。例如三的幂整体加 1 后最小值为 2，在 N=1 的原文截断里确实数得 0。",
+      "quantifiers": "中英文都为每个正整数截断点 N 定义计数。Lean 的 fun N : ℕ 生成同一类序列，N 的作用域从计数项到该序列的归一化项。",
+      "scope_and_credit": "计数函数来自原刊第 1 节，前述端点换算说明它与站内 Lean 的关系。该换算只比较计数约定，独立于 Sidon 对数界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 只增加序列的首项，atTop 读取任意大截断的尾部。任一端点产生的至多一项计数差乘以 N^(−1/2) 后趋零。",
+      "clause": "square-root-normalization",
+      "conclusion": "归一化因子为 N 的负半次幂，正好对应第 347 页末式的 A(n)n^(−1/2)。同一式子在双语陈述中用分式显示。",
+      "definitions": "N≥1 时实数幂 N^(−1/2) 等于 1/√N。先将有限基数转为实数再乘该因子，精确对应双语题面中的实数除法。",
+      "dependencies": "用实数正底数的幂律把负半次幂换成平方根的倒数，再用有限集合计数。固定 KaTeX 的两次展示渲染均产生分数和根式节点。",
+      "hypotheses": "正截断点保证平方根分母严格为正。对算式等价无需更严格的 Sidon 条件，表示条件的作用是限制整条序列的规模。",
+      "nonvacuity": "令 k 为 Lean 截断基数。N≥1 时其 k(k+1)/2 个无序带重复数对的和值只有 0 至 2N−2，每个和至多两种，所以 k(k+1)/2≤2(2N−1)，归一化计数处在 0 与 √8 之间。",
+      "quantifiers": "同一个自然数 N 同时限制计数和出现在实数幂的底数中。等价变换在每个 N≥1 时成立，并随 N 一起进入下极限。",
+      "scope_and_credit": "根号归一化来自第 347 页最后展示的公式。第 343 页式 (11.1) 的平方根对数因子关联另一个更强的界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "删除有限个截断点保持 atTop。若在每个正截断点以绝对值趋零的误差改写计数项，对任意 ε>0 的最终上下夹逼保持下极限。",
+      "clause": "limit-equality",
+      "conclusion": "下极限与实数 0 的等式逐项对应末式。Erdős 的 Sidon 对数界有限下极限给出趋于无穷的截断子列，在其上除以发散的 √log N 即得零下极限。",
+      "definitions": "有界实数序列的 liminf 是各尾段下确界的上确界。序列非负，故零下极限表示在任意远的尾段均能取得任意小的非负值。",
+      "dependencies": "标准实数下极限对趋零误差不变，此处另用初等数对计数界。固定上游第 60 至 62 行复现同一 atTop 等式。",
+      "hypotheses": "A 的每和表示上限给出有界归一化计数，有限基数的非负性给出下界 0。因此尾段下确界及其上确界均有通常实数意义。",
+      "nonvacuity": "三的幂集合截至 N 只有对数数量的元素，除以平方根后趋零。一般合格集合只有平方根量级的初步上界，归一化后仍容许正数。",
+      "quantifiers": "Filter.atTop 沿所有自然数截断点趋于无穷。对每个合格 A，此等式等价于任取 ε>0 和初始截断 M，均能找到 N≥M 使归一化计数低于 ε。",
+      "scope_and_credit": "第 347 页以 “In other words” 引出该等式。若把第 343 页的带对数有限界推广到 B₂[2]，可推出本式，本式本身只要求零下极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意多个只在一列截断点出现的高值支持的是上极限信息。否证下极限等式须控制从某一截断点开始的全部取值。",
+      "clause": "proof-and-disproof",
+      "conclusion": "wishpool_solution 的类型为 wishpool_target_prop。wishpool_disproof 的类型是该命题的否定。一个具有最终正下界的合格 A 足以回答原问为否。",
+      "definitions": "令 f(N)=|A∩[0,N)|/√N，N≥1。由于 f 非负有界，异于零的实数下极限严格为正，并等价于存在 c>0 和 N₀，使每个 N≥N₀ 都有 f(N)≥c。",
+      "dependencies": "取否定用了全称量词与两个蕴涵的经典逻辑，再用非负有界序列的尾限性质。冻结文件仅定义命题，正式证明验收由 Lean4Human 题仓 CI 按固定提交执行。",
+      "hypotheses": "有效反例仍满足两项前提。有限集和某个和值有三种表示的集合都违反前提，不能给出冻结全称命题的否定。",
+      "nonvacuity": "初等计数界只把序列限制在 0 与 √8 之间。Sidon 特例有合格实例且结论成立，完整的两种表示范围仍需全称证明或一个反例。",
+      "quantifiers": "证明须对每个 A 给出等式。全称命题取否定后存在一个 A，同时满足无限和每个 n 的表示条件，而其下极限异于零。",
+      "scope_and_credit": "原问由三位论文作者提出。已知对数界归于 Erdős，固定上游主声明仍以 sorry 占位。后续证明的站内署名和 `proved` 或 `disproved` 状态以本站正式回执为据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cb0922d791eb28238990e55dd4177102d0af76bbc30623a6a667a706ac68573",
+  "repository": "lean4human/L4H-20261214-092918-F37F-ErdosLowerLimitForSetsWithTwoSumRepresentations",
+  "reviewer_operation": "site-review-0H9C4tu43H1nBnkKvurEwbwkwJQrBn8JbIKdSns6bfw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读已对上登记 SHA-256 的 1994 年期刊扫描件。PDF 第 1 页即印本第 329 页，给出正整数口径及含右端点的 A(n)。PDF 第 18 页即印本第 346 页，给出 B₂[g] 的有序写法及表示上限。PDF 第 19 页即印本第 347 页，在参考文献前以 “In other words, is it true that an infinite B₂[2] set … must satisfy” 引出下极限等于零的末式。此前同段另有有限区间最大 B₂[g] 集合的基数渐近式，并以 “Moreover, it is not known whether (11.1) can be extended to B₂[2], or more generally, B₂[g] sets” 提起带对数推广。第 343 页式 (11.1) 的下极限含乘因子 √log N，有限下极限给出一列趋于无穷的截断点使该乘积有界，因而推出同一集合的零下极限。末式自身只给零下极限，未给出该对数速率。冻结题及保存的 Erdős Problems 第 158 题都对应末式。管理回读 revision 3 的 targetRegistration.kind 与 form 均为 open-question，source 为 research-paper，学科为加法数论，专题标签指 Erdős 问题。首条引文直达 PDF 第 19 页，文字定位含第 346 至 347 页，origin 署名三位论文作者并以 sourceYear 1994 标识可核实版本。第二条引文直达 PDF 第 15 页式 (11.1)，第三条对应目录第 158 题和 Sidon 说明，两条均为背景。论文归 Paul Erdős 的已知结果以 B₂[1] 为假设。固定上游 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos158.erdos_158 第 60 至 62 行以 sorry 占位。Sidon 的带对数声明第 67 至 70 行同样占位，第 75 至 94 行零下极限推导依赖它，文件头标示 Apache 2.0。固定证据只提供完整主问的形式陈述与 Sidon 特例的书面前人成果，当前管理引文无整题解答角色，与证据范围一致。本站 `proved` 或 `disproved` 须有绑定冻结目标的题仓正式结论及同一运行和尝试的必要交付产物。此处确认的是来源与目标的数学对应。所列 workers/1107-026 路径缺失，以上扫描件、目录快照和固定 Lean 声明均由逐题核读登记和实现回执里的原件坐标取得，并与登记摘要相符。冻结题面、Lean 陈述及三条引文无需更正。",
+  "source_digest": "f143ff5602154e2b5cdbfb045d991664a7b917eabcba9432baf2127d1d91dbd5",
+  "target_id": "proposition"
+}
